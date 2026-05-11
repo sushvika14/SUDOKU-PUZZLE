@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="workspace" aria-label="Sudoku puzzle">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Sudoku Studio</p>
+          <h1>Puzzle Generator</h1>
+        </div>
+        <div class="stats" aria-label="Game stats">
+          <div>
+            <span>Difficulty</span>
+            <strong id="difficultyLabel">Medium</strong>
+          </div>
+          <div>
+            <span>Timer</span>
+            <strong id="timer">00:00</strong>
+          </div>
+          <div>
+            <span>Mistakes</span>
+            <strong id="mistakes">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite">
+        Generate a puzzle, then fill the empty squares.
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Controls">
+      <div class="control-group">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="newGame" class="primary" type="button">New Puzzle</button>
+        <button id="checkBoard" type="button">Check</button>
+        <button id="hint" type="button">Hint</button>
+        <button id="solve" type="button">Solve</button>
+        <button id="clear" type="button">Clear Entries</button>
+      </div>
+
+      <div class="number-pad" aria-label="Number pad">
+        <button data-number="1" type="button">1</button>
+        <button data-number="2" type="button">2</button>
+        <button data-number="3" type="button">3</button>
+        <button data-number="4" type="button">4</button>
+        <button data-number="5" type="button">5</button>
+        <button data-number="6" type="button">6</button>
+        <button data-number="7" type="button">7</button>
+        <button data-number="8" type="button">8</button>
+        <button data-number="9" type="button">9</button>
+        <button data-number="0" class="erase" type="button">Erase</button>
+      </div>
+
+      <div class="toggles">
+        <label>
+          <input id="autoCheck" type="checkbox" checked>
+          Auto-check moves
+        </label>
+        <label>
+          <input id="highlightSame" type="checkbox" checked>
+          Highlight matching numbers
+        </label>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
